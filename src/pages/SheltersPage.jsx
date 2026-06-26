@@ -38,7 +38,6 @@ export default function SheltersPage() {
         columns={columns}
         rows={crud.rows}
         onEdit={crud.openEdit}
-        onDelete={row => crud.remove(row, `приют "${row['Название приюта']}"`)}
         loading={crud.loading}
       />
       <Modal open={!!crud.modal} onClose={crud.close}

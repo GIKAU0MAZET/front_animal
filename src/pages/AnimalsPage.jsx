@@ -1,107 +1,170 @@
-import { useState } from 'react'
-import { animalsApi } from '../api/index.js'
-import { useCrud } from '../components/useCrud.js'
+import { useState } from "react";
+import { animalsApi } from "../api/index.js";
+import { useCrud } from "../components/useCrud.js";
+import { can } from "../permissions.js";
 import {
-  Badge, Modal, FormField, Input, Select, Btn,
-  DataTable, PageShell, SearchBar, AlertError, FormGrid, ModalFooter,
-} from '../components/UI.jsx'
+  Badge,
+  Modal,
+  FormField,
+  Input,
+  Select,
+  Btn,
+  DataTable,
+  PageShell,
+  SearchBar,
+  AlertError,
+  FormGrid,
+  ModalFooter,
+} from "../components/UI.jsx";
 
 const STATUS_COLOR = {
-  'Доступен':    'green',
-  'Усыновлён':   'blue',
-  'На лечении':  'amber',
-  'Карантин':    'coral',
-}
+  Доступен: "green",
+  Усыновлён: "blue",
+  "На лечении": "amber",
+  Карантин: "coral",
+};
 
-export default function AnimalsPage() {
-  const crud = useCrud(animalsApi, 'ID питомца')
-  const [search, setSearch] = useState('')
+export default function AnimalsPage({ role }) {
+  const canAdd = can(role, "animals", "add");
+  const canEdit = can(role, "animals", "edit");
+  const crud = useCrud(animalsApi, "ID питомца");
+  const [search, setSearch] = useState("");
 
-  const filtered = crud.rows.filter(r =>
-    [r['Кличка питомца'], r['Порода'], r['Вид'], r['Статус']]
-      .join(' ').toLowerCase()
-      .includes(search.toLowerCase())
-  )
+  const filtered = crud.rows.filter((r) =>
+    [r["Кличка питомца"], r["Порода"], r["Вид"], r["Статус"]]
+      .join(" ")
+      .toLowerCase()
+      .includes(search.toLowerCase()),
+  );
 
   const columns = [
-    { key: 'ID питомца',     label: 'ID' },
-    { key: 'Кличка питомца', label: 'Кличка' },
-    { key: 'Вид',            label: 'Вид' },
-    { key: 'Порода',         label: 'Порода' },
-    { key: 'Пол',            label: 'Пол' },
-    { key: 'Дата рождения',  label: 'Дата рождения', render: v => v ? String(v).slice(0,10) : '—' },
-    { key: 'Дата поступления', label: 'Поступил',    render: v => v ? String(v).slice(0,10) : '—' },
+    { key: "ID питомца", label: "ID" },
+    { key: "Кличка питомца", label: "Кличка" },
+    { key: "Вид", label: "Вид" },
+    { key: "Порода", label: "Порода" },
+    { key: "Пол", label: "Пол" },
     {
-      key: 'Статус', label: 'Статус',
-      render: v => v ? <Badge color={STATUS_COLOR[v] || 'gray'}>{v}</Badge> : '—',
+      key: "Дата рождения",
+      label: "Дата рождения",
+      render: (v) => (v ? String(v).slice(0, 10) : "—"),
     },
-  ]
+    {
+      key: "Дата поступления",
+      label: "Поступил",
+      render: (v) => (v ? String(v).slice(0, 10) : "—"),
+    },
+    {
+      key: "Статус",
+      label: "Статус",
+      render: (v) =>
+        v ? <Badge color={STATUS_COLOR[v] || "gray"}>{v}</Badge> : "—",
+    },
+  ];
 
-  const f = crud.form
-  const c = crud.change
+  const f = crud.form;
+  const c = crud.change;
 
   return (
-    <PageShell title="Питомцы" onAdd={crud.openAdd}>
-      <AlertError message={crud.error} onClose={() => crud.setError('')} />
-      <SearchBar value={search} onChange={setSearch} placeholder="Поиск по кличке, виду, породе, статусу..." />
+    <PageShell title="Питомцы" onAdd={crud.openAdd} canAdd={canAdd}>
+      <AlertError message={crud.error} onClose={() => crud.setError("")} />
+      <SearchBar
+        value={search}
+        onChange={setSearch}
+        placeholder="Поиск по кличке, виду, породе, статусу..."
+      />
       <DataTable
         columns={columns}
         rows={filtered}
         onEdit={crud.openEdit}
-        onDelete={row => crud.remove(row, `питомца "${row['Кличка питомца']}"`)}
         loading={crud.loading}
+        canEdit={canEdit}
       />
 
-      <Modal open={!!crud.modal} onClose={crud.close}
-        title={crud.modal === 'edit' ? 'Редактировать питомца' : 'Добавить питомца'}>
+      <Modal
+        open={!!crud.modal}
+        onClose={crud.close}
+        title={
+          crud.modal === "edit" ? "Редактировать питомца" : "Добавить питомца"
+        }
+      >
         <FormGrid>
           <FormField label="Кличка">
-            <Input value={f['Кличка питомца'] || ''} onChange={e => c('Кличка питомца', e.target.value)} />
+            <Input
+              value={f["Кличка питомца"] || ""}
+              onChange={(e) => c("Кличка питомца", e.target.value)}
+            />
           </FormField>
           <FormField label="Вид">
-            <Select value={f['Вид'] || ''} onChange={e => c('Вид', e.target.value)}>
+            <Select
+              value={f["Вид"] || ""}
+              onChange={(e) => c("Вид", e.target.value)}
+            >
               <option value="">— Выберите —</option>
               <option>Собака</option>
               <option>Кошка</option>
-              <option>Кролик</option>
-              <option>Птица</option>
-              <option>Другое</option>
             </Select>
           </FormField>
           <FormField label="Порода">
-            <Input value={f['Порода'] || ''} onChange={e => c('Порода', e.target.value)} />
+            <Input
+              value={f["Порода"] || ""}
+              onChange={(e) => c("Порода", e.target.value)}
+            />
           </FormField>
           <FormField label="Пол">
-            <Select value={f['Пол'] || ''} onChange={e => c('Пол', e.target.value)}>
+            <Select
+              value={f["Пол"] || ""}
+              onChange={(e) => c("Пол", e.target.value)}
+            >
               <option value="">— Выберите —</option>
               <option>Мужской</option>
               <option>Женский</option>
             </Select>
           </FormField>
           <FormField label="Дата рождения">
-            <Input type="date" value={f['Дата рождения'] || ''} onChange={e => c('Дата рождения', e.target.value)} />
+            <Input
+              type="date"
+              value={f["Дата рождения"] || ""}
+              onChange={(e) => c("Дата рождения", e.target.value)}
+            />
           </FormField>
           <FormField label="Дата поступления">
-            <Input type="date" value={f['Дата поступления'] || ''} onChange={e => c('Дата поступления', e.target.value)} />
+            <Input
+              type="date"
+              value={f["Дата поступления"] || ""}
+              onChange={(e) => c("Дата поступления", e.target.value)}
+            />
           </FormField>
         </FormGrid>
         <FormField label="Статус">
-          <Select value={f['Статус'] || ''} onChange={e => c('Статус', e.target.value)}>
+          <Select
+            value={f["Статус"] || ""}
+            onChange={(e) => c("Статус", e.target.value)}
+          >
             <option value="">— Выберите —</option>
-            <option>Доступен</option>
+            <option>В приюте</option>
             <option>Усыновлён</option>
-            <option>На лечении</option>
-            <option>Карантин</option>
           </Select>
         </FormField>
         <FormField label="ID приюта">
-          <Input type="number" value={f['ID приюта'] || ''} onChange={e => c('ID приюта', e.target.value)} />
+          <Input
+            type="number"
+            value={f["ID приюта"] || ""}
+            onChange={(e) => c("ID приюта", e.target.value)}
+          />
         </FormField>
         <FormField label="Фото (URL)">
-          <Input value={f['Фото'] || ''} onChange={e => c('Фото', e.target.value)} placeholder="https://..." />
+          <Input
+            value={f["Фото"] || ""}
+            onChange={(e) => c("Фото", e.target.value)}
+            placeholder="https://..."
+          />
         </FormField>
-        <ModalFooter onClose={crud.close} onSave={crud.save} saving={crud.saving} />
+        <ModalFooter
+          onClose={crud.close}
+          onSave={crud.save}
+          saving={crud.saving}
+        />
       </Modal>
     </PageShell>
-  )
+  );
 }

@@ -29,7 +29,6 @@ export default function FoodPurchasesPage() {
         columns={columns}
         rows={crud.rows}
         onEdit={crud.openEdit}
-        onDelete={row => crud.remove(row, `поставку №${row['Код поставки']}`)}
         loading={crud.loading}
       />
       <Modal open={!!crud.modal} onClose={crud.close}

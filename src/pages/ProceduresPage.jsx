@@ -33,7 +33,6 @@ export default function ProceduresPage() {
         columns={columns}
         rows={crud.rows}
         onEdit={crud.openEdit}
-        onDelete={row => crud.remove(row, `процедуру №${row['ID процедуры']}`)}
         loading={crud.loading}
       />
       <Modal open={!!crud.modal} onClose={crud.close}

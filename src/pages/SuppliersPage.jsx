@@ -43,7 +43,6 @@ export default function SuppliersPage() {
         columns={columns}
         rows={filtered}
         onEdit={crud.openEdit}
-        onDelete={row => crud.remove(row, `поставщика "${row['Наименование поставщика']}"`)}
         loading={crud.loading}
       />
       <Modal open={!!crud.modal} onClose={crud.close}

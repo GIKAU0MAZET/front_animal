@@ -37,7 +37,6 @@ export default function RequestsPage() {
         columns={columns}
         rows={crud.rows}
         onEdit={crud.openEdit}
-        onDelete={row => crud.remove(row, `заявку №${row['Номер заявки']}`)}
         loading={crud.loading}
       />
 

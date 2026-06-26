@@ -42,7 +42,6 @@ export default function EmployeesPage() {
         columns={columns}
         rows={filtered}
         onEdit={crud.openEdit}
-        onDelete={row => crud.remove(row, `сотрудника "${row['Фамилия']} ${row['Имя']}"`)}
         loading={crud.loading}
       />
 
