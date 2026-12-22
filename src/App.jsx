@@ -9,11 +9,11 @@ import EmployeesPage from "./pages/EmployeesPage.jsx";
 import FeedsPage from "./pages/FeedsPage.jsx";
 import SuppliersPage from "./pages/SuppliersPage.jsx";
 import FoodPurchasesPage from "./pages/FoodPurchasesPage.jsx";
-import MedicalCardsPage from "./pages/MedicalCardsPage.jsx";
-import VaccinationsPage from "./pages/VaccinationsPage.jsx";
-import ProceduresPage from "./pages/ProceduresPage.jsx";
 import ReportsPage from "./pages/ReportsPage.jsx";
 import ContractsPage from "./pages/ContractsPage.jsx";
+import FeedingPage from "./pages/FeedingPage.jsx";
+import MedicalPage from "./pages/MedicalPage.jsx";
+import VetTasksPage from "./pages/VetTasksPage.jsx";
 
 // Какие роли видят пункт меню
 const NAV_GROUPS = [
@@ -32,7 +32,7 @@ const NAV_GROUPS = [
         label: "Питомцы",
         icon: "🐾",
         page: AnimalsPage,
-        roles: ["admin", "director", "vet"],
+        roles: ["admin", "director", "vet", "volunteer"],
       },
       {
         id: "adopters",
@@ -79,7 +79,7 @@ const NAV_GROUPS = [
         label: "Приюты",
         icon: "🏡",
         page: SheltersPage,
-        roles: ["admin", "director"],
+        roles: ["director"],
       },
     ],
   },
@@ -87,25 +87,18 @@ const NAV_GROUPS = [
     label: "Медицина",
     items: [
       {
-        id: "medical-cards",
-        label: "Медкарты",
+        id: "medical",
+        label: "Медицина",
         icon: "🩺",
-        page: MedicalCardsPage,
+        page: MedicalPage,
         roles: ["admin", "director", "vet"],
       },
       {
-        id: "vaccinations",
-        label: "Вакцинации",
-        icon: "💉",
-        page: VaccinationsPage,
-        roles: ["admin", "director", "vet"],
-      },
-      {
-        id: "procedures",
-        label: "Процедуры",
-        icon: "🏥",
-        page: ProceduresPage,
-        roles: ["admin", "director", "vet"],
+        id: "vet-tasks",
+        label: "Мои задачи",
+        icon: "📋",
+        page: VetTasksPage,
+        roles: ["vet"],
       },
     ],
   },
@@ -118,6 +111,13 @@ const NAV_GROUPS = [
         icon: "🥫",
         page: FeedsPage,
         roles: ["admin", "director", "volunteer"],
+      },
+      {
+        id: "feeding",
+        label: "Кормление",
+        icon: "🍽",
+        page: FeedingPage,
+        roles: ["volunteer", "director"],
       },
       {
         id: "suppliers",
@@ -342,7 +342,9 @@ export default function App() {
         }}
       >
         {/* Передаём роль в страницу — чтобы скрывать кнопки */}
-        {Page ? <Page role={user.role} /> : null}
+        {Page ? (
+          <Page role={user.role} employeeId={user.employeeId} />
+        ) : null}{" "}
       </main>
     </div>
   );

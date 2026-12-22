@@ -37,3 +37,30 @@ table {
 }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 3px; }
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+
+  button,
+  select,
+  input {
+    display: none !important;
+  }
+
+  /* скрываем табы если нужно */
+  nav, .tabs {
+    display: none !important;
+  }
+
+  /* делаем таблицы “чистыми” */
+  table {
+    font-size: 11px !important;
+  }
+
+  /* убираем hover эффекты */
+  * {
+    box-shadow: none !important;
+  }
+}

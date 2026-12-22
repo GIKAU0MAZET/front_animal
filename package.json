@@ -1,11 +1,13 @@
 {
   "name": "shelter-frontend",
   "version": "1.0.0",
-  "type": "module",
+  "main": "electron.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron": "cross-env NODE_ENV=development electron .",
+    "dist": "vite build && electron-builder"
   },
   "dependencies": {
     "react": "^18.2.0",
@@ -13,6 +15,23 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.0",
+    "cross-env": "^10.1.0",
+    "electron": "^42.5.0",
+    "electron-builder": "^26.15.3",
     "vite": "^5.0.0"
+  },
+  "build": {
+    "appId": "com.shelter.app",
+    "productName": "Приют для животных",
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.cjs"
+    ],
+    "directories": {
+      "output": "release"
+    }
   }
 }

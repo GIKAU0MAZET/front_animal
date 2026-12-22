@@ -45,8 +45,8 @@ export const animalsApi = {
       photo: data["Фото"],
       species: data["Вид"],
     }),
-  update: (data) =>
-    api.put("/animals", {
+  update: (id, data) =>
+    api.put(`/animals/${id}`, {
       shelterId: Number(data["ID приюта"]),
       nickname: data["Кличка питомца"],
       breed: data["Порода"],
@@ -118,8 +118,28 @@ export const suppliersApi = {
 
 export const foodPurchasesApi = {
   getAll: () => api.get("/food-purchases"),
-  create: (data) => api.post("/food-purchases", data),
-  update: (id, d) => api.put(`/food-purchases/${id}`, d),
+
+  create: (data) =>
+    api.post("/food-purchases", {
+      supplierId: data["ID поставщика"],
+      feedId: data["ID корма"],
+      shelterId: data["ID приюта"],
+      weight: data["Вес"],
+      pricePerKg: data["Цена за кг"],
+      expiryDate: data["Срок годности"],
+      purchaseDate: data["Дата закупки"],
+    }),
+
+  update: (id, data) =>
+    api.put(`/food-purchases/${id}`, {
+      supplierId: data["ID поставщика"],
+      feedId: data["ID корма"],
+      shelterId: data["ID приюта"],
+      weight: data["Вес"],
+      pricePerKg: data["Цена за кг"],
+      expiryDate: data["Срок годности"],
+      purchaseDate: data["Дата закупки"],
+    }),
 };
 
 export const requestsApi = {
@@ -161,12 +181,64 @@ export const medicalCardsApi = {
 
 export const vaccinationsApi = {
   getAll: () => api.get("/vaccinations"),
-  create: (data) => api.post("/vaccinations", data),
-  update: (id, d) => api.put(`/vaccinations/${id}`, d),
+
+  create: (d) =>
+    api.post("/vaccinations", {
+      medicalCardId: Number(d["ID карты"]),
+      name: d["Название вакцинации"],
+      planDate: d["Дата_план"],
+      actualDate: d["Дата проведения"] || null,
+      executorId: Number(d["Исполнитель"]) || null,
+      status: d["Статус"],
+    }),
+
+  update: (id, d) =>
+    api.put(`/vaccinations/${id}`, {
+      name: d["Название вакцинации"],
+      planDate: d["Дата_план"],
+      actualDate: d["Дата проведения"] || null,
+      executorId: Number(d["Исполнитель"]) || null,
+      status: d["Статус"],
+    }),
 };
 
 export const proceduresApi = {
   getAll: () => api.get("/procedures"),
-  create: (data) => api.post("/procedures", data),
-  update: (id, d) => api.put(`/procedures/${id}`, d),
+
+  create: (d) =>
+    api.post("/procedures", {
+      medicalCardId: Number(d["ID карты"]),
+      petId: Number(d["ID питомца"]),
+      name: d["Название процедуры"],
+      planDate: d["Дата_план"],
+      actualDate: d["Дата проведения"] || null,
+      executorId: Number(d["Исполнитель"]) || null,
+      status: d["Статус"],
+    }),
+
+  update: (id, d) =>
+    api.put(`/procedures/${id}`, {
+      name: d["Название процедуры"],
+      planDate: d["Дата_план"],
+      actualDate: d["Дата проведения"] || null,
+      executorId: Number(d["Исполнитель"]) || null,
+      status: d["Статус"],
+    }),
+};
+
+export const feedingApi = {
+  getAll: () => api.get("/feeding"),
+  create: (data) =>
+    api.post("/feeding", {
+      petId: parseInt(data["ID питомца"]),
+      feedId: parseInt(data["ID корма"]),
+      amount: parseFloat(data["Использовано корма"]),
+      date: data["Дата кормления"],
+    }),
+  update: (id, d) =>
+    api.put(`/feeding/${id}`, {
+      amount: parseFloat(d["Использовано корма"]),
+      date: d["Дата кормления"],
+    }),
+  remove: (id) => api.delete(`/feeding/${id}`),
 };
