@@ -15,7 +15,7 @@ import {
 import { can } from "../permissions.js";
 
 export default function AdoptersPage({ role }) {
-    const canAdd = can(role, "adopters", "add");
+  const canAdd = can(role, "adopters", "add");
   const canEdit = can(role, "adopters", "edit");
 
   const crud = useCrud(adoptersApi, "ID усыновителя");
@@ -51,7 +51,7 @@ export default function AdoptersPage({ role }) {
   const c = crud.change;
 
   return (
-    <PageShell title="Усыновители" onAdd={crud.openAdd}>
+    <PageShell title="Усыновители" onAdd={crud.openAdd} canAdd={canAdd}>
       <AlertError message={crud.error} onClose={() => crud.setError("")} />
       <SearchBar
         value={search}
@@ -63,6 +63,7 @@ export default function AdoptersPage({ role }) {
         rows={filtered}
         onEdit={crud.openEdit}
         loading={crud.loading}
+        canEdit={canEdit}
       />
 
       <Modal

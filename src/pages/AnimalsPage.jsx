@@ -30,6 +30,11 @@ export default function AnimalsPage({ role }) {
   const crud = useCrud(animalsApi, "ID питомца");
   const [search, setSearch] = useState("");
 
+  const handleEdit = (row) => {
+    if (!canEdit) return;
+    crud.openEdit(row);
+  };
+
   const filtered = crud.rows.filter((r) =>
     [r["Кличка питомца"], r["Порода"], r["Вид"], r["Статус"]]
       .join(" ")
@@ -63,6 +68,8 @@ export default function AnimalsPage({ role }) {
 
   const f = crud.form;
   const c = crud.change;
+  console.log("ROLE:", role);
+  console.log("CAN EDIT:", can(role, "animals", "edit"));
 
   return (
     <PageShell title="Питомцы" onAdd={crud.openAdd} canAdd={canAdd}>
@@ -75,7 +82,7 @@ export default function AnimalsPage({ role }) {
       <DataTable
         columns={columns}
         rows={filtered}
-        onEdit={crud.openEdit}
+        onEdit={handleEdit}
         loading={crud.loading}
         canEdit={canEdit}
       />
@@ -143,6 +150,7 @@ export default function AnimalsPage({ role }) {
             <option value="">— Выберите —</option>
             <option>В приюте</option>
             <option>Усыновлён</option>
+            <option>В заявке</option>
           </Select>
         </FormField>
         <FormField label="ID приюта">

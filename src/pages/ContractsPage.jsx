@@ -72,9 +72,9 @@ const ContractView = ({ data, onClose }) => {
   ].filter(Boolean).join(' ') || '___________'
 
   const adopterFIO = [
-    adopter?.['Фамилия'],
-    adopter?.['Имя'],
-    adopter?.['Отчество'],
+    adopter?.['Фамилия усыновителя'],
+    adopter?.['Имя усыновителя'],
+    adopter?.['Отчество усыновителя'],
   ].filter(Boolean).join(' ') || '___________'
 
   return (
@@ -279,8 +279,8 @@ export default function ContractsPage({ role }) {
     return [
       String(request['Номер заявки']),
       animal?.['Кличка питомца'],
-      adopter?.['Фамилия'],
-      adopter?.['Имя'],
+      adopter?.['Фамилия усыновителя'],
+      adopter?.['Имя усыновителя'],
     ].join(' ').toLowerCase().includes(q)
   })
 
@@ -365,7 +365,7 @@ export default function ContractsPage({ role }) {
                         {a?.['Вид'] || '—'}
                       </td>
                       <td style={{ padding: '9px 14px', borderBottom: '0.5px solid #f0f0f0' }}>
-                        {ad ? `${ad['Фамилия'] || ''} ${ad['Имя'] || ''}`.trim() : `ID ${r['ID усыновителя']}`}
+                        {ad ? `${ad['Фамилия усыновителя'] || ''} ${ad['Имя усыновителя'] || ''}`.trim() : `ID ${r['ID усыновителя']}`}
                       </td>
                       <td style={{ padding: '9px 14px', borderBottom: '0.5px solid #f0f0f0', color: '#888' }}>
                         {ad?.['Контактный телефон'] || '—'}

@@ -46,7 +46,7 @@ export const animalsApi = {
       species: data["Вид"],
     }),
   update: (data) =>
-    api.post("/animals", {
+    api.put("/animals", {
       shelterId: Number(data["ID приюта"]),
       nickname: data["Кличка питомца"],
       breed: data["Порода"],
@@ -62,7 +62,6 @@ export const animalsApi = {
 export const adoptersApi = {
   getAll: () => api.get("/adopters"),
   create: (data) => {
-
     return api.post("/adopters", {
       lastName: data["Фамилия усыновителя"],
       firstName: data["Имя усыновителя"],
@@ -97,8 +96,18 @@ export const employeesApi = {
 
 export const feedsApi = {
   getAll: () => api.get("/feeds"),
-  create: (data) => api.post("/feeds", data),
-  update: (id, d) => api.put(`/feeds/${id}`, d),
+
+  create: (data) =>
+    api.post("/feeds", {
+      type: data["Тип корма"],
+      name: data["Наименование корма"],
+    }),
+
+  update: (id, data) =>
+    api.put(`/feeds/${id}`, {
+      type: data["Тип корма"],
+      name: data["Наименование корма"],
+    }),
 };
 
 export const suppliersApi = {
@@ -115,8 +124,19 @@ export const foodPurchasesApi = {
 
 export const requestsApi = {
   getAll: () => api.get("/requests"),
-  create: (data) => api.post("/requests", data),
-  update: (id, d) => api.put(`/requests/${id}`, d),
+  create: (data) =>
+    api.post("/requests", {
+      status: data["Статус заявки"],
+      requestDate: data["Дата подачи"],
+      petId: data["ID питомца"],
+      adopterId: data["ID усыновителя"],
+      employeeId: data["Табельный номер"],
+      shelterId: data["ID приюта"],
+    }),
+  update: (id, data) =>
+    api.put(`/requests/${id}`, {
+      status: data["Статус заявки"],
+    }),
 };
 
 export const medicalCardsApi = {

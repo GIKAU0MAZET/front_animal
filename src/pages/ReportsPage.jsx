@@ -114,9 +114,8 @@ const ReportBySpecies = () => {
   const stats = allSpecies.map(s => ({
     вид: s,
     всего: animals.filter(a => a['Вид'] === s).length,
-    доступно: animals.filter(a => a['Вид'] === s && a['Статус'] === 'Доступен').length,
-    усыновлено: animals.filter(a => a['Вид'] === s && a['Статус'] === 'Усыновлён').length,
-    лечение: animals.filter(a => a['Вид'] === s && a['Статус'] === 'На лечении').length,
+    доступно: animals.filter(a => a['Вид'] === s && a['Статус'] === 'В приюте').length,
+    усыновлено: animals.filter(a => a['Вид'] === s && a['Статус'] === 'Забрали').length,
   }))
 
   const columns = [
@@ -240,7 +239,7 @@ const ReportAdoptions = () => {
       'Вид':           animal?.['Вид'] || '—',
       'Порода':        animal?.['Порода'] || '—',
       'Усыновитель':   adopter
-        ? `${adopter['Фамилия'] || ''} ${adopter['Имя'] || ''}`.trim()
+        ? `${adopter['Фамилия усыновителя'] || ''} ${adopter['Имя усыновителя'] || ''}`.trim()
         : `ID ${r['ID усыновителя']}`,
       'Телефон':       adopter?.['Контактный телефон'] || '—',
     }
